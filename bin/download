@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+VERSION="$ASDF_INSTALL_VERSION"
+DOWNLOAD_PATH="$ASDF_DOWNLOAD_PATH"
+
+uname_s=$(uname -s | tr '[:upper:]' '[:lower:]')
+uname_m=$(uname -m)
+
+case "$uname_s" in
+    darwin) OS="darwin" ;;
+    linux)  OS="linux" ;;
+    *)      echo "Unsupported OS: $uname_s" >&2; exit 1 ;;
+esac
+
+case "$uname_m" in
+    x86_64) ARCH="amd64" ;;
+    arm64|aarch64) ARCH="arm64" ;;
+    *)      echo "Unsupported Architecture: $uname_m" >&2; exit 1 ;;
+esac
+
+# Example URL: https://acli.atlassian.com/linux/1.3.13-stable/acli_1.3.13-stable_linux_amd64.tar.gz
+URL="https://acli.atlassian.com/${OS}/${VERSION}/acli_${VERSION}_${OS}_${ARCH}.tar.gz"
+
+echo "Downloading Atlassian CLI $VERSION..."
+curl -LfsS "$URL" -o "${DOWNLOAD_PATH}/acli.tar.gz"

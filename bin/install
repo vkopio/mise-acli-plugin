@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+INSTALL_PATH="$ASDF_INSTALL_PATH"
+DOWNLOAD_PATH="$ASDF_DOWNLOAD_PATH"
+
+mkdir -p "$INSTALL_PATH/bin"
+
+echo "Installing Atlassian CLI to $INSTALL_PATH..."
+
+# Extract the archive
+tar -xzf "${DOWNLOAD_PATH}/acli.tar.gz" -C "$INSTALL_PATH/bin"
+
+# Ensure the binary is named 'acli' and is executable
+if [[ ! -f "$INSTALL_PATH/bin/acli" ]]; then
+    # Some archives might have a subfolder or different naming
+    find "$INSTALL_PATH/bin" -type f -name "acli*" -exec mv {} "$INSTALL_PATH/bin/acli" \;
+fi
+
+chmod +x "$INSTALL_PATH/bin/acli"
+
+echo "Atlassian CLI installation complete."

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+CHANGELOG_URL="https://developer.atlassian.com/cloud/acli/changelog/"
+
+curl -s "$CHANGELOG_URL" | \
+    grep -oE 'Atlassian CLI v[0-9]+\.[0-9]+\.[0-9]+(-stable|-beta)?' | \
+    grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+(-stable|-beta)?' | \
+    sed 's/^v//' | \
+    sort -V | \
+    uniq
