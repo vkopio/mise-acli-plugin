@@ -2,11 +2,12 @@
 
 set -euo pipefail
 
-CHANGELOG_URL="https://developer.atlassian.com/cloud/acli/changelog/"
+# The official changelog is often outdated.
+# The Homebrew tap is updated immediately upon release.
+REPO_API="https://api.github.com/repos/atlassian/homebrew-acli/commits?path=Formula/acli.rb&per_page=100"
 
-curl -s "$CHANGELOG_URL" | \
-    grep -oE 'Atlassian CLI v[0-9]+\.[0-9]+\.[0-9]+(-stable|-beta)?' | \
-    grep -oE 'v[0-9]+\.[0-9]+\.[0-9]+(-stable|-beta)?' | \
-    sed 's/^v//' | \
+curl -s -H "Accept: application/vnd.github.v3+json" "$REPO_API" | \
+    grep -oE 'version [0-9]+\.[0-9]+\.[0-9]+(-[a-z0-9]+)?' | \
+    awk '{print $2}' | \
     sort -V | \
     uniq
